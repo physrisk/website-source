@@ -3,7 +3,7 @@ Date: 2026-12-01 08:00
 Author: Aleksejus Kononovicius
 Tags: interactive, biology, stochastic models, Verhulst model, students, voter model
 Slug: stochastic-growth-rate-verhulst-model
-Status: draft
+Status: published
 Image_url: uploads/2026/stochastic-growth-rate-verhulst-model.png
 
 [This recent exploration](/tag/Verhulst-model/) of variations on the classic
