@@ -16,7 +16,7 @@ variation!
 
 ## Definition of the stochastic model
 
-So, we have that
+So, [we have that]({filename}/articles/2026/verhulst-model.md)
 
 \begin{equation}
 \frac{d P}{d t} = \alpha P \left( 1 - \frac{P}{K} \right).
@@ -66,7 +66,7 @@ Note that, I have explicitly rewritten the stochastic difference equation to
 be in the same form as if Ito [stochastic differential
 equation](/tag/stochastic-models/) would have been solved using Euler
 method. Thus, the term with \\\( \Delta t \\\) corresponds to the drift
-function, while the term with \\\( \sqrt{\Delta t \\\) corresponds to the
+function, while the term with \\\( \sqrt{\Delta t} \\\) corresponds to the
 diffusion function.
 
 Now, observe that both drift and diffusion functions are of \\\( x (1-x)
