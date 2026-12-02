@@ -17,16 +17,13 @@ We will try to schedule a meeting to find a problem you could tackle.
 ## Internship, BSc and MSc topics
 
 Following topics are offered officially via Faculty of Physics during the
-2025-2026 academic year.
+2026-2027 academic year.
 
 * **"Competition statistics of the noisy voter model"**. Supervisor
   [Aleksejus Kononovicius](https://kononovicius.lt).
 * **"First-passage times in voter model with public-private opinion
   dynamics""**. Supervisor [Aleksejus
   Kononovicius](https://kononovicius.lt).
-* **"Spectral and stationary statistics of the noisy voter model with delay
-  mechanisms"**.
-  Supervisor [Aleksejus Kononovicius](https://kononovicius.lt).
 * **"First-Passage Time Analysis for a Heterogeneous Diffusion Process"**.
   Supervisor [Rytis
   Kazakevičius](https://www.ff.vu.lt/en/science/researcher-profiles-2/1977-dr-rytis-kazakevicius).
