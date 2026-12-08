@@ -3,7 +3,7 @@ Date: 2026-12-08 08:00
 Author: Aleksejus Kononovicius
 Tags: video, Numberphile, fractals
 Slug: numberphile-the-mystery-of-hyperbolicity
-Status: draft
+Status: published
 
 In this [Numberphile](https://www.youtube.com/@numberphile) video prof.
 Holly Krieger discusses an interesting conjecture related to hyperbolic
