@@ -3,7 +3,7 @@ Date: 2026-12-15 08:00
 Author: Aleksejus Kononovicius
 Tags: interactive, statistics, Poisson process, students
 Slug: where-in-an-interval-does-a-poisson-event-occur
-Status: draft
+Status: published
 Image_url: uploads/2026/where-in-an-interval-does-a-poisson-event-occur.png
 
 A few years ago, I have written about the [Poisson
