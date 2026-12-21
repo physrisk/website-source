@@ -1,7 +1,7 @@
 Title: Lecture on modeling city growth
 Date: 2026-10-15 08:00
 Author: Aleksejus Kononovicius
-Tags: general, power-law distributions, students, Vilnius University VU FF, Verhulst model, preferential attachment, Simon model, Malthus model
+Tags: general, power-law distributions, students, Vilnius University, VU FF, Verhulst model, preferential attachment, Simon model, Malthus model
 Slug: lecture-on-modeling-city-growth
 Status: published
 Image_url: uploads/2026/lecture-on-modeling-city-growth.jpg
