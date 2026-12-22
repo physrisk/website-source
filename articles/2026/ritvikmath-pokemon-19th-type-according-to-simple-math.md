@@ -3,7 +3,7 @@ Date: 2026-12-22 08:00
 Author: Aleksejus Kononovicius
 Tags: video, ritvikmath, popular culture, linear algebra
 Slug: ritvikmath-pokemon-19th-type-according-to-simple-math
-Status: draft
+Status: published
 
 Do you want 19th Pokemon type for Christmas? Even if not, you might find
 this [ritvikmath](https://www.youtube.com/@ritvikmath) video interesting. It
