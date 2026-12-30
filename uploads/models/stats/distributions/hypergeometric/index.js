@@ -1,5 +1,36 @@
 let rng = new Random();
 
+class BoxModel {
+    constructor(
+        n_balls = 100,
+        n_reds = 5,
+        replace_reds = true,
+        replace_blues = true
+    ) {
+        this.n_samples = 0;
+        this.reds_drawn = 0;
+        this.n_blues = n_balls - n_reds;
+        this.n_reds = n_reds;
+        this.replace_reds = replace_reds;
+        this.replace_blues = replace_blues;
+    }
+    draw_item() {
+        const n_balls = this.n_reds + this.n_blues;
+        const is_red_drawn = rng.uniform(0, n_balls) < this.n_reds;
+        if (is_red_drawn) {
+            this.reds_drawn += 1;
+            if (!this.replace_reds) {
+                this.n_reds -= 1;
+            }
+        } else {
+            if (!this.replace_blues) {
+                this.n_blues -= 1;
+            }
+        }
+        this.n_samples += 1;
+    }
+}
+
 const N_SAMPLES = 1000;
 const STEP_INTERVAL = 100;
 let continue_flag = false;
@@ -10,68 +41,27 @@ pdf_plot.reset();
 
 const COLORS = ["#c11", "#05a"];
 
+let n_balls = 100;
+let n_reds = 5;
+
+let binom_boxes = new BoxModel(n_balls, n_reds, true, true);
+let hyper_boxes = new BoxModel(n_balls, n_reds, false, false);
+
+const HIST_TAIL_MULT = 2.5;
 let hist_taken = 0;
 let hist_vals = [];
 let hist_binom = [];
 let hist_hyper = [];
 
-let n_balls = 5;
-let n_reds = 2;
-
-function do_draw_ball(n_balls, n_reds) {
-    return rng.uniform(0, n_balls) <= n_reds;
-}
-
-function perform_single_draw(n_draws, n_balls, n_reds, no_replace = true) {
-    let current_balls = n_balls;
-    let current_reds = n_reds;
-    let drawn_reds = 0;
-    let drawn_balls = 0;
-    if (n_draws > n_balls && no_replace) {
-        n_draws = n_balls;
+function sample_boxes() {
+    let binom_sample = Array(N_SAMPLES).fill(null);
+    let hyper_sample = Array(N_SAMPLES).fill(null);
+    for (let i = 0; i < N_SAMPLES; i += 1) {
+        binom_boxes[i].draw_item();
+        binom_sample[i] = binom_boxes[i].reds_drawn;
+        hyper_boxes[i].draw_item();
+        hyper_sample[i] = hyper_boxes[i].reds_drawn;
     }
-    for (; drawn_balls < n_draws; drawn_balls = drawn_balls + 1) {
-        let is_red = do_draw_ball(current_balls, current_reds);
-        if (is_red) {
-            if (no_replace) {
-                current_reds = current_reds - 1;
-            }
-            drawn_reds = drawn_reds + 1;
-        }
-        if (no_replace) {
-            current_balls = current_balls - 1;
-        }
-    }
-    return drawn_reds;
-}
-
-function perform_multi_draw(
-    n_steps,
-    n_draws,
-    n_balls,
-    n_reds,
-    no_replace = true
-) {
-    return Array(n_steps)
-        .fill(null)
-        .map(() => perform_single_draw(n_draws, n_balls, n_reds, no_replace));
-}
-
-function take_identical_samples(n_steps, n_draws, n_balls, n_reds) {
-    let binom_sample = perform_multi_draw(
-        n_steps,
-        n_draws,
-        n_balls,
-        n_reds,
-        true
-    );
-    let hyper_sample = perform_multi_draw(
-        n_steps,
-        n_draws,
-        n_balls,
-        n_reds,
-        false
-    );
     return [binom_sample, hyper_sample];
 }
 
@@ -95,24 +85,20 @@ function plot_histograms() {
     pdf_plot.update(
         [hist_vals, hist_vals],
         [
-            hist_binom.map((v) => v / hist_taken),
             hist_hyper.map((v) => v / hist_taken),
+            hist_binom.map((v) => v / hist_taken),
         ],
-        "lines",
+        "lines+markers",
         COLORS
     );
 }
 
 function frame(n_draws) {
     let binom_sample, hyper_sample;
-    [binom_sample, hyper_sample] = take_identical_samples(
-        N_SAMPLES,
-        n_draws,
-        n_balls,
-        n_reds
-    );
+    [binom_sample, hyper_sample] = sample_boxes();
 
-    update_histograms(n_balls, binom_sample, hyper_sample);
+    const histogram_max = Math.min(n_balls, Math.ceil(n_reds * HIST_TAIL_MULT));
+    update_histograms(histogram_max, binom_sample, hyper_sample);
 
     plot_histograms();
 
@@ -143,8 +129,14 @@ iterate_btn.addEventListener("click", () => {
     }
     document.getElementById("n_reds").value = n_reds;
 
-    let n_draws = 1;
-    frame(n_draws);
+    binom_boxes = Array(N_SAMPLES)
+        .fill(null)
+        .map(() => new BoxModel(n_balls, n_reds, true, true));
+    hyper_boxes = Array(N_SAMPLES)
+        .fill(null)
+        .map(() => new BoxModel(n_balls, n_reds, false, false));
+
+    frame(1);
 });
 let stop_btn = document.getElementById("stop");
 stop_btn.addEventListener("click", () => {
